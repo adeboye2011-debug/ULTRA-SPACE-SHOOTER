@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ULTRA SPACE SHOOTER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">🚀 ULTRA <span>SPACE SHOOTER</span></div>
+  <div class="wallet">
+    <span>🪙 <b id="coins">1000</b></span>
+    <span>💎 <b id="diamonds">25</b></span>
+  </div>
+  <button class="profile-btn" onclick="showPage('profile')">👤</button>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="eyebrow">GALACTIC COMMANDER</span>
+        <h1>CONQUER THE<br><span>UNIVERSE</span></h1>
+        <p>Fight aliens. Destroy bosses. Become a legend.</p>
+        <h3>⭐ LEVEL <span id="playerLevel">1</span></h3>
+        <button class="primary" onclick="startLevel(game.bestLevel)">
+          ▶ PLAY NOW
+        </button>
+        <div class="stats">
+          🏆 Wins: <b id="totalWins">0</b>
+          &nbsp; | &nbsp; Best: <b id="bestLevel">1</b>
+        </div>
+      </div>
+      <div class="hero-ship">🚀</div>
+    </div>
+
+    <div class="home-grid">
+      <div class="feature">
+        <div class="feature-icon">🎡</div>
+        <div>
+          <h3>LUCKY SPIN</h3>
+          <p>Win coins, diamonds and power-ups.</p>
+          <button onclick="openWheel()">SPIN NOW</button>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">👑</div>
+        <div>
+          <h3>MASTER MODE</h3>
+          <p id="masterStatus">Unlock at level 10</p>
+          <button onclick="openMaster()">ENTER</button>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🎁</div>
+        <div>
+          <h3>DAILY EVENTS</h3>
+          <p>Complete missions and earn gifts.</p>
+          <button onclick="showPage('events')">VIEW EVENTS</button>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🛸</div>
+        <div>
+          <h3>SPACE SHOP</h3>
+          <p>Upgrade your spaceship.</p>
+          <button onclick="showPage('shop')">OPEN SHOP</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-panel">
+      <h3>YOUR INVENTORY</h3>
+      <div id="inventory"></div>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="levels" class="page">
+    <div class="section-title">
+      <h1>🌌 GALAXY JOURNEY</h1>
+      <p>Thirty missions. One universe. One champion.</p>
+    </div>
+
+    <div class="progress-label">
+      <span>GALAXY PROGRESS</span>
+      <span id="progressText">1 / 30</span>
+    </div>
+    <div class="progress-bar"><div id="progressFill"></div></div>
+
+    <div id="levelMap" class="level-map"></div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="page">
+    <div class="section-title">
+      <h1>🎁 DAILY EVENTS</h1>
+      <p>Win missions and collect your gifts.</p>
+    </div>
+
+    <div class="event-banner">
+      <h2>DAILY GALAXY CHALLENGE</h2>
+      <p>Today's victories</p>
+      <h1>🏆 <span id="eventWins">0</span></h1>
+      <button class="primary" onclick="claimLoginGift()">
+        CLAIM DAILY LOGIN GIFT
+      </button>
+    </div>
+
+    <div id="missions" class="missions"></div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="page">
+    <div class="section-title">
+      <h1>🛒 SPACE SHOP</h1>
+      <p>Purchase weapons and spaceship upgrades.</p>
+    </div>
+    <div id="shopItems" class="shop-grid"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="page">
+    <div class="section-title">
+      <h1>👨‍🚀 COMMANDER PROFILE</h1>
+    </div>
+    <div class="profile-card">
+      <div class="avatar">🚀</div>
+      <h2>SPACE COMMANDER</h2>
+      <h3>LEVEL <span id="profileLevel">1</span></h3>
+      <p>Total wins: <span id="profileWins">0</span></p>
+      <p>Best level: <span id="profileBest">1</span></p>
+      <p>Coins: <span id="profileCoins">1000</span></p>
+      <p>Diamonds: <span id="profileDiamonds">25</span></p>
+      <button class="secondary" onclick="resetGame()">RESET PROGRESS</button>
+    </div>
+  </section>
+
+  <!-- BATTLEFIELD -->
+  <section id="battle" class="page">
+    <div class="battle-top">
+      <button class="secondary" onclick="exitBattle()">✕ EXIT</button>
+      <h2 id="battleTitle">SPACE BATTLE</h2>
+      <span>⭐ <b id="score">0</b></span>
+    </div>
+
+    <div class="battle-stats">
+      <span>❤️ <b id="health">100</b></span>
+      <span>🛡️ <b id="battleShields">0</b></span>
+      <span>👾 <b id="enemiesLeft">0</b></span>
+    </div>
+
+    <canvas id="gameCanvas" width="900" height="600"></canvas>
+
+    <div class="mobile-controls">
+      <button id="leftBtn">⬅️</button>
+      <button id="fireBtn">🔥 FIRE</button>
+      <button id="rightBtn">➡️</button>
+    </div>
+
+    <p class="control-help">
+      Keyboard: ← → or A/D to move, SPACE to shoot.
+      Mobile: Use the buttons above.
+    </p>
+  </section>
+
+</main>
+
+<!-- SPIN WHEEL -->
+<div id="wheelModal" class="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeWheel()">✕</button>
+    <h2>🎡 LUCKY SPIN</h2>
+    <p>Spin once every day for free rewards!</p>
+
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <div id="wheel" class="wheel">
+        <span class="prize p1">💎</span>
+        <span class="prize p2">🪙</span>
+        <span class="prize p3">🚀</span>
+        <span class="prize p4">🛡️</span>
+        <span class="prize p5">❤️</span>
+        <span class="prize p6">⚡</span>
+        <span class="prize p7">🔥</span>
+        <span class="prize p8">💎</span>
+      </div>
+    </div>
+
+    <button id="spinButton" class="primary" onclick="spinWheel()">SPIN WHEEL</button>
+    <p id="spinMessage">Good luck, Commander!</p>
+  </div>
+</div>
+
+<!-- MASTER -->
+<div id="masterModal" class="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeMaster()">✕</button>
+    <h2>👑 MASTER MODE</h2>
+    <div class="master-icon">👑</div>
+    <p id="masterMessage">Reach level 10 to unlock Master Mode.</p>
+    <button class="primary" onclick="startMaster()">START MASTER CHALLENGE</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="resultModal" class="modal">
+  <div class="modal-box">
+    <div id="resultIcon" class="master-icon">🏆</div>
+    <h2 id="resultTitle">MISSION COMPLETE</h2>
+    <p id="resultMessage"></p>
+    <button class="primary" onclick="closeResult()">CONTINUE</button>
+  </div>
+</div>
+
+<button class="wheel-launcher" onclick="openWheel()">🎡<small>SPIN</small></button>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">🏠<small>HOME</small></button>
+  <button class="nav-btn" data-page="levels" onclick="showPage('levels')">🌌<small>LEVELS</small></button>
+  <button class="nav-btn" data-page="events" onclick="showPage('events')">🎁<small>EVENTS</small></button>
+  <button class="nav-btn" data-page="shop" onclick="showPage('shop')">🛒<small>SHOP</small></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
